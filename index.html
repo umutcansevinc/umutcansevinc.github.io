@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Filmlerim</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self' data:; connect-src 'self' https://api.themoviedb.org; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self' data:; connect-src 'self' https://api.themoviedb.org https://www.wikidata.org https://tr.wikipedia.org; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0C0B0D">
@@ -55,6 +55,11 @@ button { appearance: none; -webkit-appearance: none; border: 0; background: none
 .arti.kose { position: absolute; right: 5px; bottom: 5px; width: 32px; height: 32px; border: 1px solid rgba(255,255,255,.45); background: rgba(12,11,13,.72); }
 .arti.var { background: #fff; border-color: #fff; }
 .arti.izlendi { border-color: transparent; }
+.kalp { position: absolute; right: 4px; bottom: 4px; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(12,11,13,.5); }
+.kalp::after { content: ''; position: absolute; inset: -6px; }
+.kalp:active { opacity: .6; }
+.kalp.var { background: rgba(12,11,13,.82); }
+.bas-kart.yuz { width: 92px; align-self: flex-start; }
 
 .ustcubuk { position: absolute; top: 0; left: 0; right: 0; z-index: 5; padding-bottom: 12px; }
 .ustcubuk::before { content: ''; position: absolute; inset: 0; background: linear-gradient(#0C0B0D 82%, rgba(12,11,13,.9)); opacity: 0; transition: opacity .2s; }
@@ -63,6 +68,8 @@ button { appearance: none; -webkit-appearance: none; border: 0; background: none
 .isik { position: absolute; inset: 0; overflow: hidden; }
 .isik img { position: absolute; left: -10%; top: -10%; width: 120%; height: 120%; object-fit: cover; filter: blur(34px); opacity: .5; transform: translateZ(0); }
 .isik::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(12,11,13,.45), rgba(12,11,13,.55) 55%, #0C0B0D); }
+.isik.kisi { bottom: -40px; }
+.isik.kisi img { opacity: .42; }
 .vitrin { transition: opacity .2s; }
 .vitrin.sol { opacity: 0; }
 
@@ -112,6 +119,6 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
   });
 })();
 </script>
-<script src="_expo/static/js/web/index-bc765f68f1bfb22ce4842d243a51a020.js" defer></script>
+<script src="_expo/static/js/web/index-ae58e6ca837bb30646a628b8d010e420.js" defer></script>
 </body>
 </html>
