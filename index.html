@@ -19,14 +19,76 @@
 <link rel="icon" type="image/png" href="ikon-192.png">
 <link rel="preconnect" href="https://image.tmdb.org">
 <style id="expo-reset">
-html, body { height: 100%; margin: 0; background: #0C0B0D; overscroll-behavior: none; }
-body { overflow: hidden; font-family: -apple-system, system-ui, sans-serif; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+html { height: 100%; background: #0C0B0D; overscroll-behavior: none; }
+/* iPhone ana ekran uygulamasında ekran boyunu üst çubuk kadar eksik veriyor (WebKit 301108); sayfa ekran kadar uzun olunca tam boyu veriyor */
+@media (display-mode: standalone) { html { height: auto; min-height: min(100lvh, calc(100% + env(safe-area-inset-top))); } }
+body { margin: 0; background: #0C0B0D; overscroll-behavior: none; font-family: -apple-system, system-ui, sans-serif; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 input, textarea { -webkit-user-select: text; user-select: text; }
-#root { position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100dvh; display: flex; }
-@media (display-mode: standalone) { #root { height: 100vh; } }
+#root { position: fixed; inset: 0; display: flex; overflow: hidden; }
 * { scrollbar-width: none; }
 *::-webkit-scrollbar { display: none; }
-img { -webkit-user-drag: none; }
+button { appearance: none; -webkit-appearance: none; border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; text-align: inherit; touch-action: manipulation; }
+
+.sayfa { flex: 1 1 0; min-height: 0; width: 100%; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; display: block; }
+.kagit .sayfa { overscroll-behavior: none; }
+.dar { max-width: 720px; margin: 0 auto; }
+.yatay { display: flex; overflow-x: auto; overflow-y: hidden; padding: 0 16px; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.yatay > * { flex: 0 0 auto; }
+.sira { margin-top: 26px; content-visibility: auto; contain-intrinsic-size: auto 210px; }
+.izgara { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 16px; }
+@media (min-width: 700px) { .izgara { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.kart { position: relative; width: 112px; }
+.genis .kart { width: 118px; }
+.izgara .kart { width: auto; content-visibility: auto; contain-intrinsic-size: auto 172px; }
+.bas-kart { display: block; width: 100%; transition: transform .16s, opacity .16s; }
+.bas-kart:active { transform: scale(.95); opacity: .85; }
+.afis { position: relative; width: 100%; aspect-ratio: 2 / 3; overflow: hidden; }
+.afis .ad { position: absolute; left: 10px; right: 10px; bottom: 10px; color: rgba(255,255,255,.92); font-weight: 700; font-size: 14px; line-height: 18px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; }
+.im { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s; -webkit-user-drag: none; pointer-events: none; }
+.im.ust { object-position: top; }
+.im.ok { opacity: 1; }
+.im.hazir { transition: none; }
+
+.arti { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.4); position: relative; }
+.arti::after { content: ''; position: absolute; inset: -8px; }
+.arti:active { opacity: .6; }
+.arti.kose { position: absolute; right: 5px; bottom: 5px; width: 32px; height: 32px; border: 1px solid rgba(255,255,255,.45); background: rgba(12,11,13,.72); }
+.arti.var { background: #fff; border-color: #fff; }
+.arti.izlendi { border-color: transparent; }
+
+.ustcubuk { position: absolute; top: 0; left: 0; right: 0; z-index: 5; padding-bottom: 12px; }
+.ustcubuk::before { content: ''; position: absolute; inset: 0; background: linear-gradient(#0C0B0D 82%, rgba(12,11,13,.9)); opacity: 0; transition: opacity .2s; }
+.ustcubuk.dolu::before { opacity: 1; }
+.ustcubuk > * { position: relative; }
+.isik { position: absolute; inset: 0; overflow: hidden; }
+.isik img { position: absolute; left: -10%; top: -10%; width: 120%; height: 120%; object-fit: cover; filter: blur(34px); opacity: .5; transform: translateZ(0); }
+.isik::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(12,11,13,.45), rgba(12,11,13,.55) 55%, #0C0B0D); }
+.vitrin { transition: opacity .2s; }
+.vitrin.sol { opacity: 0; }
+
+.vitrin-afis { aspect-ratio: .72; overflow: hidden; }
+.vitrin-afis .afis { width: 100%; height: 100%; aspect-ratio: auto; }
+.onlu { display: flex; align-items: flex-end; height: 168px; overflow: hidden; }
+.sayi { width: 62px; margin: 0 -14px -16px 0; font-size: 118px; line-height: 130px; font-weight: 900; color: #38363C; letter-spacing: -8px; text-align: right; }
+.sayi.on { width: 132px; letter-spacing: -14px; }
+
+.pencere { position: fixed; inset: 0; z-index: 100; }
+.perde { position: absolute; inset: 0; background: rgba(0,0,0,.6); animation: belir .28s both; }
+.perde.git { animation: sol .2s both; }
+.kagit-dis { position: absolute; inset: 0; }
+.kagit { position: absolute; inset: 0; background: #0C0B0D; overflow: hidden; display: flex; flex-direction: column; will-change: transform; }
+.kagit.saydam { background: rgba(12,11,13,.975); }
+.alttan { animation: alttan .34s cubic-bezier(.22,.8,.26,1) both; }
+.yandan { animation: yandan .3s cubic-bezier(.22,.8,.26,1) both; }
+.alttan.git { animation: alta .22s ease-in both; }
+.yandan.git { animation: yana .22s ease-in both; }
+@keyframes belir { from { opacity: 0; } }
+@keyframes sol { to { opacity: 0; } }
+@keyframes alttan { from { transform: translate3d(0,100%,0); } }
+@keyframes alta { to { transform: translate3d(0,100%,0); } }
+@keyframes yandan { from { transform: translate3d(100%,0,0); } }
+@keyframes yana { to { transform: translate3d(100%,0,0); } }
+@media (prefers-reduced-motion: reduce) { .alttan, .yandan, .perde { animation-duration: .01s; } }
 </style>
 </head>
 <body>
@@ -50,6 +112,6 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
   });
 })();
 </script>
-<script src="_expo/static/js/web/index-a42ef0acb2af8250a4613881377ecf12.js" defer></script>
+<script src="_expo/static/js/web/index-bc765f68f1bfb22ce4842d243a51a020.js" defer></script>
 </body>
 </html>
