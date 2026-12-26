@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Filmlerim</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self' data:; connect-src 'self' https://api.themoviedb.org; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0C0B0D">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Filmlerim">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="icon" type="image/png" href="ikon-192.png">
+<link rel="preconnect" href="https://image.tmdb.org">
+<style id="expo-reset">
+html, body { height: 100%; margin: 0; background: #0C0B0D; overscroll-behavior: none; }
+body { overflow: hidden; font-family: -apple-system, system-ui, sans-serif; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+input, textarea { -webkit-user-select: text; user-select: text; }
+#root { position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100dvh; display: flex; }
+@media (display-mode: standalone) { #root { height: 100vh; } }
+* { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; }
+img { -webkit-user-drag: none; }
+</style>
+</head>
+<body>
+<noscript>Bu sayfa için JavaScript açık olmalı.</noscript>
+<div id="root"></div>
+<script>
+// Yeni sürüm: uygulamaya geri dönünce bakar, yeni hali varsa kendini yeniler
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+(function () {
+  var son = Date.now(), simdiki = null;
+  function bak() { return fetch('surum.txt', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : null; }).catch(function () { return null; }); }
+  bak().then(function (s) { simdiki = s; });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible' || Date.now() - son < 60000) return;
+    son = Date.now();
+    bak().then(function (s) {
+      if (!s) return;
+      if (!simdiki) { simdiki = s; return; }
+      if (s !== simdiki && !document.querySelector('[aria-modal]') && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) location.reload();
+    });
+  });
+})();
+</script>
+<script src="_expo/static/js/web/index-a42ef0acb2af8250a4613881377ecf12.js" defer></script>
+</body>
+</html>
